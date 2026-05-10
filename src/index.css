@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-black: #080808;
+  --color-near-black: #111111;
+  --color-charcoal: #1a1a1a;
+  --color-pure-white: #ffffff;
+  --color-warm-ivory: #f7f3f0;
+  --color-light-taupe: #e2d9d1;
+  --color-matte-gold: #c5a059;
+  --color-soft-grey: #8a8a8a;
+  --color-pale-grey: #dcdcdc;
+
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Inter', 'Helvetica Neue', sans-serif;
+
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-pure-white);
+  color: var(--color-deep-black);
+  overflow-x: hidden;
+}
+
+/* Clearer text reveals */
+.reveal-text-container {
+  overflow: hidden;
+  display: block;
+}
+
+.reveal-text-content {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1.2s var(--ease-luxe);
+}
+
+.revealed .reveal-text-content {
+  transform: translateY(0);
+}
+
+/* Robust Image Reveals */
+.image-reveal-container {
+  overflow: hidden;
+  position: relative;
+  background-color: #f0f0f0;
+}
+
+.image-reveal-content {
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.5s var(--ease-luxe), transform 1.5s var(--ease-luxe);
+}
+
+.revealed .image-reveal-content {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Smooth Navigation */
+.nav-link {
+  position: relative;
+  transition: color 0.4s var(--ease-luxe);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-matte-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-luxe);
+}
+
+.nav-link:hover {
+  color: var(--color-pure-white);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Project Hover States - Clear & Resonant */
+.project-list-item {
+  transition: opacity 0.5s var(--ease-luxe);
+}
+
+.project-list-item:hover {
+  opacity: 1;
+}
+
+.project-list-inactive {
+  opacity: 0.15;
+}
+
+@keyframes scrollPulse {
+  0% { transform: translateY(-5px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(5px); opacity: 0; }
+}
+
+.scroll-icon {
+  animation: scrollPulse 2s infinite;
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--color-matte-gold);
+  color: white;
+}
